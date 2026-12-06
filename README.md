@@ -182,6 +182,13 @@ Skriv noter på dansk, der følger slides' rækkefølge og overskrifter. For hve
 - medtag spørgsmål fra deltagerne og svarene på dem, hvis de tilføjer noget
 
 Markér med [uklart] de steder, hvor transskriptionen er for utydelig til at være sikker. Tilføj ikke viden, som hverken findes i slides eller transskriptionen. Afslut med en liste over begreber, der blev nævnt i optagelsen, men ikke står på slides.
+
+Outputformat:
+Aflever noterne som en PDF-fil, ikke som tekst i chatten.
+- Sidestørrelse: A4 (210 × 297 mm), stående format.
+- Sidefod på alle sider: sidetal højrestillet i formatet "Side X af Y", hvor X er den aktuelle side og Y er det samlede antal sider.
+- Brug slides' overskrifter som overskrifter i dokumentet.
+- Kontrollér, at æ, ø og å vises korrekt i den færdige PDF.
 ```
 
 ### Når noterne ikke bliver gode nok
