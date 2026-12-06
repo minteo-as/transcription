@@ -167,9 +167,6 @@ Skriv en prompt på dansk på højst 500 tegn inklusive mellemrum, som:
   nævnt på slides
 - ikke har nogen sætning om optagelsens form
 
-Tag også disse ord med, hvis der er plads: [ord, der blev stavet
-forkert sidst]
-
 Skriv prompten som almindelig løbende tekst uden punktopstilling,
 overskrifter eller forklaringer. Svar kun med selve prompten.
 ```
@@ -203,7 +200,12 @@ OM TRANSSKRIPTIONEN
   skåret uden hensyn til sætninger, så en sætning kan fortsætte hen over
   en overskrift.
 - Er der flere filer, behandles de i filnavnenes rækkefølge. Skriv
-  filnavnet sammen med CHUNK-nummeret, hvis nummereringen begynder forfra.
+  filnavnet sammen med tidspunktet, hvis tiden begynder forfra i en ny
+  fil.
+- Omregn steder i teksten til tidspunkt i optagelsen: bidens starttid
+  plus den andel af bidens tekst, der ligger før stedet, ganget med
+  bidens længde. Afrund til hele minutter. Brug aldrig CHUNK-numre i
+  noterne.
 - Fagudtryk, lovnavne, egennavne og tal er ofte hørt forkert og erstattet
   af ord, der lyder ens. Samme fejl går typisk igen gennem en hel bid.
   Brug slides til at afgøre, hvad der blev sagt.
@@ -222,8 +224,8 @@ KILDEREGLER
   Det gælder også egne opsummeringer, tjeklister og oversigter.
 
 ARBEJDSGANG (mellemregningerne skal ikke afleveres)
-1. Find for hver CHUNK de slides, der gennemgås. Er samme slides
-   vedhæftet i flere versioner, bruges den mest fuldstændige.
+1. Find for hver bid de slides, der gennemgås. Er samme slides vedhæftet
+   i flere versioner, bruges den mest fuldstændige.
 2. Gennemgå transskriptionen kronologisk, og list hvert mundtligt
    eksempel med alle tal og navne, hvert fagligt spørgsmål fra deltagerne
    med svar, og hvert sted noget fremhæves som vigtigt, ofte misforstået
@@ -241,7 +243,8 @@ Følg slides i den rækkefølge, de blev gennemgået. For hver slide:
   misforstås
 - medtag alle faglige spørgsmål fra deltagerne og svarene på dem. Omtal
   deltagere som "en deltager".
-- skriv ved hvert eksempel og spørgsmål, hvilken CHUNK det stammer fra
+- skriv ved hvert eksempel og spørgsmål tidspunktet i optagelsen i
+  formatet timer:minutter, fx (ca. 1:37)
 Slides, der ligger mellem gennemgåede slides, men ikke selv blev
 gennemgået, medtages kun som overskrift med markeringen [kun slides].
 Der er ingen længdegrænse. Forkort aldrig for at få det hele med. Kan du
