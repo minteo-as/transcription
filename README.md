@@ -144,14 +144,34 @@ Det hurtigste er at lade Claude, ChatGPT eller en anden AI-assistent trække fag
 Instruktion til AI-assistenten:
 
 ```
-Jeg skal transskribere en optagelse med Whisper og har brug for en kontekstprompt, der hjælper modellen med at stave fagudtryk og navne rigtigt. Vedhæftet er slides fra optagelsen.
+Jeg skal transskribere en optagelse med Whisper og har brug for en
+kontekstprompt, der hjælper modellen med at stave fagudtryk rigtigt.
+Vedhæftet er slides fra optagelsen. Læs også tabeller, diagrammer og
+talernoter.
 
-Skriv en prompt på dansk på højst 3-4 sætninger og under 150 ord, som:
-- starter med en sætning om, hvad optagelsen handler om
-- nævner de 10-20 vigtigste fagudtryk, forkortelser og egennavne fra slides, stavet præcis som de skal stå i transskriptionen
-- slutter med en sætning om formen, fx at det er en forelæsning med spørgsmål fra salen
+Whisper følger ikke instruktioner. Den læser prompten som tekst, der er
+sagt lige før optagelsen, og efterligner ordvalg og stavemåde. Den bruger
+kun de sidste 224 tokens, og et langt dansk fagord fylder 5-9 tokens.
 
-Skriv prompten som almindelig løbende tekst uden punktopstilling, overskrifter eller forklaringer. Svar kun med selve prompten.
+Skriv en prompt på dansk på højst 500 tegn inklusive mellemrum, som:
+- starter med emnet i højst fem ord
+- derefter kun består af de fagudtryk, der sandsynligvis bliver sagt
+  mange gange, i korte opremsninger
+- skriver ordene, som de bliver sagt, ikke som de står på slides: tegn
+  og forkortelser skrives ud (fx "§ 4, stk. 2" som "paragraf 4,
+  stykke 2"), og der står ingen forkortelser i parentes
+- prioriterer lange sammensatte ord og ord, der lyder som almindelige
+  ord, og udelader ord, enhver kan stave
+- udelader det, der næppe bliver sagt højt: institution, årstal,
+  sidetal, sagsnumre, litteratur og efternavne på personer, der kun er
+  nævnt på slides
+- ikke har nogen sætning om optagelsens form
+
+Tag også disse ord med, hvis der er plads: [ord, der blev stavet
+forkert sidst]
+
+Skriv prompten som almindelig løbende tekst uden punktopstilling,
+overskrifter eller forklaringer. Svar kun med selve prompten.
 ```
 
 Læs svaret igennem, før du bruger det. Tre ting går ofte galt:
@@ -173,20 +193,72 @@ Transskriptionen er rå tale med fyldord, gentagelser og enkelte stavefejl. Samm
 Instruktion til AI-assistenten:
 
 ```
-Vedhæftet er en transskription af en optagelse og de slides, der blev brugt. Transskriptionen er automatisk genereret og kan indeholde stavefejl og fyldord. Slides er den pålidelige kilde til begreber og struktur.
+Vedhæftet er transskriptionen af optagelsen i en eller flere tekstfiler.
+Slides har du fra min forrige besked. Skriv noter på dansk ud fra begge
+dele.
 
-Skriv noter på dansk, der følger slides' rækkefølge og overskrifter. For hvert emne:
-- forklar begrebet med egne ord, som det blev forklaret i optagelsen
-- medtag de eksempler, der blev givet mundtligt, også dem der ikke står på slides
-- noter, hvad underviseren fremhævede som vigtigt, eller som ofte misforstås
-- medtag spørgsmål fra deltagerne og svarene på dem, hvis de tilføjer noget
+OM TRANSSKRIPTIONEN
+- Den er lavet automatisk i bidder af fast længde. Hver bid begynder med
+  en linje som "===== CHUNK 3 | 00:10:00 -> 00:15:00 =====". Bidderne er
+  skåret uden hensyn til sætninger, så en sætning kan fortsætte hen over
+  en overskrift.
+- Er der flere filer, behandles de i filnavnenes rækkefølge. Skriv
+  filnavnet sammen med CHUNK-nummeret, hvis nummereringen begynder forfra.
+- Fagudtryk, lovnavne, egennavne og tal er ofte hørt forkert og erstattet
+  af ord, der lyder ens. Samme fejl går typisk igen gennem en hel bid.
+  Brug slides til at afgøre, hvad der blev sagt.
 
-Markér med [uklart] de steder, hvor transskriptionen er for utydelig til at være sikker. Tilføj ikke viden, som hverken findes i slides eller transskriptionen. Afslut med en liste over begreber, der blev nævnt i optagelsen, men ikke står på slides.
+KILDEREGLER
+- Slides og talernoter afgør stavning, fagtermer, henvisninger og
+  struktur. Transskriptionen afgør, hvad der blev sagt.
+- Siger underviseren noget andet end slides, eller retter han dem,
+  gengives begge dele, markeret [afvigelse].
+- En henvisning eller et tal, som du ikke kan bekræfte i slides, markeres
+  [uklart]. Skriv, hvad der står i transskriptionen, og hvorfor det er
+  usikkert.
+- Ret aldrig tal eller udsagn stiltiende. Stemmer et regnestykke ikke,
+  vises både transskriptionens tal og det beregnede, markeret [uklart].
+- Tilføj ikke viden, som hverken findes i slides eller transskriptionen.
+  Det gælder også egne opsummeringer, tjeklister og oversigter.
+
+ARBEJDSGANG (mellemregningerne skal ikke afleveres)
+1. Find for hver CHUNK de slides, der gennemgås. Er samme slides
+   vedhæftet i flere versioner, bruges den mest fuldstændige.
+2. Gennemgå transskriptionen kronologisk, og list hvert mundtligt
+   eksempel med alle tal og navne, hvert fagligt spørgsmål fra deltagerne
+   med svar, og hvert sted noget fremhæves som vigtigt, ofte misforstået
+   eller uden for pensum.
+3. Skriv noterne, og kontrollér til sidst, at hvert punkt fra listen er
+   med.
+
+NOTERNE
+Følg slides i den rækkefølge, de blev gennemgået. For hver slide:
+- overskrift: slidens titel og nummer. Har den ingen titel, bruges dens
+  første linje. Gentagne titler beholdes hver for sig.
+- gengiv underviserens forklaring og ræsonnement med egne ord
+- medtag alle mundtlige eksempler, også dem der ikke står på slides
+- noter, hvad underviseren fremhævede som vigtigt, eller som ofte
+  misforstås
+- medtag alle faglige spørgsmål fra deltagerne og svarene på dem. Omtal
+  deltagere som "en deltager".
+- skriv ved hvert eksempel og spørgsmål, hvilken CHUNK det stammer fra
+Slides, der ligger mellem gennemgåede slides, men ikke selv blev
+gennemgået, medtages kun som overskrift med markeringen [kun slides].
+Der er ingen længdegrænse. Forkort aldrig for at få det hele med. Kan du
+ikke nå alt i ét svar, så aflever én PDF pr. slidesæt, og skriv, hvad
+der mangler.
+
+Afslut med:
+1. en liste over begreber, der blev nævnt i optagelsen, men hverken står
+   på slides eller i talernoterne
+2. en liste over de filer og slides, der ikke blev gennemgået
 
 Outputformat:
-Aflever noterne som en PDF-fil, ikke som tekst i chatten.
+Aflever noterne som en PDF-fil, ikke som tekst i chatten. Skriv
+indholdet færdigt, før du genererer PDF-filen.
 - Sidestørrelse: A4 (210 × 297 mm), stående format.
-- Sidefod på alle sider: sidetal højrestillet i formatet "Side X af Y", hvor X er den aktuelle side og Y er det samlede antal sider.
+- Sidefod på alle sider: sidetal højrestillet i formatet "Side X af Y",
+  hvor X er den aktuelle side og Y er det samlede antal sider.
 - Brug slides' overskrifter som overskrifter i dokumentet.
 - Kontrollér, at æ, ø og å vises korrekt i den færdige PDF.
 ```
